@@ -1,275 +1,123 @@
-# 🚀 NaissanceChain - Système d'Enregistrement des Naissances Numérique
+<p align="center">
+  <img src="assets/readme/logoGuine.png" width="150" alt="NaissanceChain Logo">
+</p>
 
-Une plateforme complète composée de :
-- 📱 Application mobile (Flutter)
-- 🌐 Application web (React)
-- ⚙️ API Backend (Node.js)
+<h1 align="center">🚀 NaissanceChain</h1>
 
----
+<p align="center">
+  <strong>Système National d'Enregistrement des Naissances Numérique & Sécurisé</strong><br>
+  <em>Garantir l'identité juridique de chaque enfant guinéen grâce à la technologie Blockchain et IPFS.</em>
+</p>
 
-## 📌 Description
-
-**NaissanceChain** est une plateforme digitale sécurisée pour l'enregistrement des naissances en République de Guinée.
-
-> Cette application permet l'enregistrement sécurisé des naissances avec génération automatique d'actes de naissance officiels, QR codes vérifiables, stockage blockchain et notification directe aux familles via SMS/WhatsApp.
-
-### ✨ Fonctionnalités principales
-
-- **Pour les agents d'état civil** : Enregistrement multi-étapes avec wizard, historique des actes, synchronisation offline/online
-- **Pour les familles** : Consultation des actes via numéro de téléphone, téléchargement des certificats PDF officiels
-- **Vérification publique** : Scan QR code ou saisie d'ID national pour vérifier l'authenticité des actes
-- **Sécurité** : JWT tokens longue durée (1 an), signatures HMAC, hash blockchain
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Flutter%20%7C%20Node.js%20%7C%20React-blue?style=for-the-badge" alt="Platforms">
+  <img src="https://img.shields.io/badge/Security-HMAC%20%7C%20JWT%20%7C%20Blockchain-green?style=for-the-badge" alt="Security">
+  <img src="https://img.shields.io/badge/Status-Production%20Ready-success?style=for-the-badge" alt="Status">
+</p>
 
 ---
 
-## 🏗️ Architecture du projet
+## 🌟 Vision du Projet
 
-Le projet est divisé en 3 parties principales :
+**NaissanceChain** est une solution technologique souveraine conçue pour moderniser l'état civil en République de Guinée. Elle permet une transition fluide du papier vers le numérique, garantissant l'authenticité, l'immutabilité et l'accessibilité des actes de naissance.
 
-### 📱 Mobile App
-- Repo : https://github.com/DialloHackingDev/mobile_elite
-- Technologies : Flutter, Dart, Google Fonts, Flutter Animate, QR Flutter
-- Description : Application utilisée par les agents d'état civil et les citoyens
-  - **Agent** : Enregistrement des naissances, dashboard avec statistiques, historique, synchronisation
-  - **Citoyen** : Consultation des actes de naissance, demandes de duplicatas, profil famille
+> [!IMPORTANT]
+> **Objectif :** Atteindre 100% de couverture d'enregistrement des naissances d'ici 2030, conformément aux objectifs de développement durable.
 
 ---
 
-### ⚙️ Backend API
-- Repo : https://github.com/DialloHackingDev/backend_elite
-- Technologies : Node.js, Express, Prisma ORM, PostgreSQL, Redis, BullMQ
-- Description : Gestion des données, API REST, authentification, génération PDF, blockchain
-  - **Authentification** : JWT (token 1 an), rôles (ADMIN, AGENT, CITIZEN)
-  - **Enregistrement** : Génération ID national (GN-AAAA-PREF-XXXX), validation des naissances
-  - **Synchronisation** : Queue BullMQ pour PDF, QR codes, IPFS, blockchain, notifications SMS
-  - **Vérification** : API publique pour vérifier les actes via QR code ou ID national
+## 📸 Aperçu du Système
+
+| Dashboard Superviseur | Enregistrement Mobile | Vérification Publique |
+|:---:|:---:|:---:|
+| <img src="assets/readme/media__1778885014151.png" width="250"> | <img src="assets/readme/media__1778883893110.png" width="250"> | <img src="assets/readme/media__1778884531744.png" width="250"> |
 
 ---
 
-### 🌐 Web App
-- Repo : https://github.com/DialloHackingDev/web_elite
-- Technologies : React, HTML5, CSS3, JavaScript, Axios, Html5Qrcode
-- Description : Interface web pour vérification publique des actes de naissance
-  - **Scan QR** : Lecture de QR codes via caméra pour vérification instantanée
-  - **Vérification ID** : Saisie manuelle de l'ID national pour consulter un acte
-  - **Résultat** : Affichage des informations du certificat avec statut authentique
+## 🛠️ Écosystème Technologique
+
+L'architecture est pensée pour la résilience et la scalabilité :
+
+### 📱 Mobile (Flutter & Dart)
+*   **Agent Portal** : Inscription multi-étapes avec mode hors-ligne intelligent.
+*   **Citizen Portal** : Accès familial sécurisé et téléchargement d'extraits.
+*   **Performance** : Animations 60fps avec `flutter_animate`, stockage local SQLite.
+
+### ⚙️ Backend (Node.js & Prisma)
+*   **Moteur de Traitement** : BullMQ pour la génération asynchrone de documents.
+*   **Sécurité** : JWT (Long-term session), HMAC pour l'intégrité des QR codes.
+*   **Base de données** : PostgreSQL pour le relationnel, Redis pour le cache.
+
+### 🌐 Web (React & IPFS)
+*   **Verification Portal** : Scan QR code en temps réel et vérification par ID National.
+*   **Stockage Décentralisé** : Archivage des documents sur IPFS via Pinata.
 
 ---
 
-## 🔄 Fonctionnement global
+## 🛡️ Sécurité & Blockchain
 
-1. **Enregistrement par l'agent**
-   - L'agent se connecte via l'app mobile (token longue durée)
-   - Wizard multi-étapes : informations de l'enfant, parents, témoins
-   - Enregistrement online ou sauvegarde offline si pas de connexion
+Le système repose sur un modèle hybride de confiance :
+1.  **Immuabilité** : Chaque acte génère un hash unique stocké sur une blockchain (Simulation/Amoy).
+2.  **Authenticité** : QR codes signés cryptographiquement pour prévenir la falsification.
+3.  **Traçabilité** : Audit log complet de chaque modification et accès.
 
-2. **Synchronisation automatique**
-   - Le backend reçoit l'enregistrement
-   - Génération du PDF officiel avec QR code
-   - Enregistrement sur blockchain (hash de sécurité)
-   - Upload IPFS pour stockage décentralisé
-   - Notification SMS/WhatsApp aux parents avec lien de téléchargement
-
-3. **Consultation famille**
-   - Les parents se connectent avec leur numéro de téléphone
-   - Visualisation des actes de naissance de leurs enfants
-   - Téléchargement du certificat PDF officiel
-
-4. **Vérification publique**
-   - Scan du QR code sur l'acte physique
-   - Ou saisie de l'ID national sur le site web
-   - Vérification instantanée de l'authenticité
+```mermaid
+graph LR
+  A[Agent Mobile] --> B(API Backend)
+  B --> C{Validation}
+  C -->|Succès| D[PostgreSQL]
+  C -->|Succès| E[Blockchain Hash]
+  C -->|Succès| F[IPFS Storage]
+  B --> G[SMS Notification]
+```
 
 ---
 
-## 🛠️ Technologies utilisées
-
-| Couche | Technologies |
-|--------|-------------|
-| **Frontend Web** | React, HTML5, CSS3, JavaScript |
-| **Mobile** | Flutter, Dart, Google Fonts, Flutter Animate, QR Flutter, Share Plus |
-| **Backend** | Node.js, Express.js, Prisma ORM |
-| **Base de données** | PostgreSQL (données), Redis (cache & queues) |
-| **File d'attente** | BullMQ (synchronisation asynchrone) |
-| **Blockchain** | Simulation/production (hash de vérification) |
-| **Stockage** | IPFS (fichiers décentralisés) |
-| **Notifications** | Twilio SMS/WhatsApp |
-| **Sécurité** | JWT, bcrypt, HMAC signatures, QR codes signés |
-| **PDF** | PDFKit (génération d'actes officiels) |
-
----
-
-## 📋 Modèles de données principaux
-
-- **Birth** : Acte de naissance (enfant, parents, témoins, ID national, hash blockchain)
-- **Agent** : Agents d'état civil (authentification, établissement assigné)
-- **Citizen** : Citoyens/familles (profil, numéro de téléphone, CNI)
-- **Establishment** : Établissements de santé/mairies
-- **Verification** : Logs de vérification des actes
-
----
-
-## ⚙️ Installation
-
-Chaque partie du projet a ses propres instructions détaillées :
-
-👉 Voir les README spécifiques :
-
-- 📱 **Mobile** : https://github.com/DialloHackingDev/mobile_elite
-- ⚙️ **Backend** : https://github.com/DialloHackingDev/backend_elite
-- 🌐 **Web** : https://github.com/DialloHackingDev/web_elite
-
-### Prérequis généraux
-
-- Node.js v18+
-- PostgreSQL 14+
-- Redis 6+
-- Flutter SDK (pour mobile)
-- Android Studio / Xcode (pour builds mobiles)
-
-### Configuration rapide
+## ⚙️ Installation Rapide
 
 ```bash
-# Cloner les 3 repositories
-git clone https://github.com/DialloHackingDev/mobile_elite.git
-git clone https://github.com/DialloHackingDev/backend_elite.git
-git clone https://github.com/DialloHackingDev/web_elite.git
+# 1. Cloner le projet global
+git clone https://github.com/DialloHackingDev/miabeHackatton.git
+cd miabeHackatton
 
-# Backend
-cd backend_elite
+# 2. Configurer le Backend
+cd backend
 npm install
 cp .env.example .env
 npx prisma migrate dev
 npm run dev
 
-# Mobile
-cd ../mobile_elite
+# 3. Lancer l'application Mobile
+cd ../mobile
 flutter pub get
 flutter run
-
-# Web
-cd ../web_elite
-npm install
-npm run dev
 ```
 
 ---
 
-## 🔧 Configuration environnement
+## 📋 Roadmap 2026
 
-### Variables d'environnement backend (.env)
-
-```env
-# Base de données
-DATABASE_URL="postgresql://user:pass@localhost:5432/naissancechain"
-
-# Redis
-REDIS_URL="redis://localhost:6379"
-
-# JWT
-JWT_SECRET="votre_secret_jwt"
-JWT_EXPIRES_IN="365d"
-
-# Blockchain
-BLOCKCHAIN_RPC_URL="https://votre_rpc"
-BLOCKCHAIN_PRIVATE_KEY="votre_cle_privee"
-
-# IPFS
-PINATA_API_KEY="votre_api_key"
-PINATA_SECRET_KEY="votre_secret_key"
-
-# Twilio (SMS/WhatsApp)
-TWILIO_ACCOUNT_SID="votre_account_sid"
-TWILIO_AUTH_TOKEN="votre_auth_token"
-TWILIO_PHONE_NUMBER="+votre_numero"
-```
+- [x] **Phase 1** : MVP Enregistrement & Validation
+- [x] **Phase 2** : Génération PDF & QR Code HMAC
+- [x] **Phase 3** : Portail Citoyen & Notifications SMS
+- [ ] **Phase 4** : Intégration Blockchain Mainnet (Polygon/Ethereum)
+- [ ] **Phase 5** : Intelligence Artificielle pour la détection de doublons (Biométrie)
 
 ---
 
-## 📱 Utilisation
+## 🤝 Contribution & Support
 
-### Identifiants de test
-
-**Agent Admin :**
-- ID National : `ADMIN-0001`
-- Mot de passe : `admin123`
-
-### Flux typique
-
-1. **Agent** se connecte → Enregistre une naissance → Reçoit confirmation
-2. **Backend** génère PDF + QR code → Envoie SMS aux parents
-3. **Parents** reçoivent lien → Téléchargent certificat officiel
-4. **Vérification** : Scan QR → Affichage des informations du certificat
-
----
-
-## 🚀 Roadmap
-
-- [x] Enregistrement des naissances (online/offline)
-- [x] Génération de certificats PDF officiels
-- [x] QR codes signés avec HMAC
-- [x] Vérification web par scan QR
-- [x] Notifications SMS/WhatsApp
-- [x] Synchronisation automatique
-- [ ] Intégration blockchain réelle (mainnet)
-- [ ] Application mobile iOS
-- [ ] Dashboard analytics avancé
-- [ ] Multi-langues (Français, Anglais, Pular, Soussou)
-
----
-
-## 👨‍💻 Auteur
-
-- **Nom** : Ousmane Diallo
-- **GitHub** : https://github.com/DialloHackingDev
-- **Projet** : NaissanceChain - Système d'Enregistrement des Naissances Numérique
-
----
-
-## 📄 Licence
-
-Ce projet est sous licence MIT.
-
-```
-MIT License
-
-Copyright (c) 2026 Ousmane Diallo
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-```
-
----
-
-## 🤝 Contribution
-
-Les contributions sont les bienvenues ! Pour contribuer :
-
-1. Fork le projet
-2. Créez votre branche (`git checkout -b feature/nouvelle-fonctionnalite`)
-3. Committez vos changements (`git commit -m 'Ajout nouvelle fonctionnalite'`)
-4. Push vers la branche (`git push origin feature/nouvelle-fonctionnalite`)
-5. Ouvrez une Pull Request
-
----
-
-## 📞 Support
-
-Pour toute question ou problème, veuillez ouvrir une issue sur GitHub :
-
-- Issues Mobile : https://github.com/DialloHackingDev/mobile_elite/issues
-- Issues Backend : https://github.com/DialloHackingDev/backend_elite/issues
-- Issues Web : https://github.com/DialloHackingDev/web_elite/issues
+Nous croyons en l'innovation collaborative. 
+*   **Issues** : Rapportez les bugs ou proposez des features via l'onglet Issues.
+*   **Pull Requests** : Les contributions sont les bienvenues après revue de code.
 
 ---
 
 <p align="center">
-  <strong>🌟 NaissanceChain - Sécuriser l'identité dès la naissance 🌟</strong>
+  Made with ❤️ for 🇬🇳 by <strong>Ousmane Diallo</strong><br>
+  <em>Sécuriser l'identité, protéger l'avenir.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/DialloHackingDev"><img src="https://img.shields.io/badge/GitHub-DialloHackingDev-black?style=flat-square&logo=github" alt="GitHub"></a>
 </p>
